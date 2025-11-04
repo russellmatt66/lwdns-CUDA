@@ -6,7 +6,7 @@
 
 class Particles {
     public: 
-        Particles(size_t N, int q_s) : count_(N), Z_(q_s) {
+        Particles(size_t N, int q_s, float mass) : count_(N), Z_(q_s), mass_(mass) {
             x_.resize(N, 0.0f); /* Let us see if this works */
             y_.resize(N, 0.0f);
             z_.resize(N, 0.0f);
@@ -52,11 +52,12 @@ class Particles {
 
         size_t count_;
         int Z_; // charge state
+        float mass_;
 };
 
 class Particle {
     public:
-        Particle(float x, float y, float z, float vx, float vy, float vz, int Z) : 
+        Particle(float x, float y, float z, float vx, float vy, float vz, int Z, float mass) : 
         position_{x, y, z}, velocity_{vx, vy, vz}, Z_{Z} {}
 
         void setPosition(float x, float y, float z) {
